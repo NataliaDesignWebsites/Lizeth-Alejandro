@@ -1,0 +1,57 @@
+<style>
+  /* Contenedor que se ajusta al iframe */
+  .flip-container {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  /* Iframe con ancho completo y altura dinámica */
+  .flip-container iframe {
+    width: 100%;
+    border: none;
+    display: block;
+    min-height: 100vh; /* Al menos toda la pantalla */
+  }
+
+  /* Ajustes para móviles */
+  @media (max-width: 768px) {
+    .flip-container iframe {
+      min-height: 100vh;
+    }
+  }
+</style>
+
+<div class="flip-container">
+  <iframe 
+    id="flipFrame"
+    src="https://online.fliphtml5.com/lmikf/ibnt/" 
+    scrolling="auto"  
+    frameborder="0" 
+    allowtransparency="true" 
+    allowfullscreen
+    seamless
+    loading="lazy">
+  </iframe>
+</div>
+
+<script>
+  const iframe = document.getElementById('flipFrame');
+
+  // Intento de ajuste automático de altura según contenido
+  function ajustarAlturaIframe() {
+    try {
+      const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+      const contenidoAlto = iframeDoc.body.scrollHeight;
+      iframe.style.height = contenidoAlto + 'px';
+    } catch (e) {
+      // Cross-origin: si no se puede acceder, se mantiene min-height 100vh
+      iframe.style.height = '100vh';
+    }
+  }
+
+  // Ajusta al cargar y al redimensionar ventana
+  iframe.onload = ajustarAlturaIframe;
+  window.addEventListener('resize', ajustarAlturaIframe);
+</script>
